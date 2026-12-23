@@ -22,14 +22,14 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Optional;
 
-import javax.servlet.ServletOutputStream;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.*;
 import com.mockrunner.mock.web.MockHttpServletRequest;
 import com.mockrunner.mock.web.MockHttpServletResponse;
-import static javax.servlet.http.HttpServletResponse.*;
+import static jakarta.servlet.http.HttpServletResponse.*;
 
 class FrontendServletTest {
 
@@ -40,7 +40,7 @@ class FrontendServletTest {
         var response = new MockHttpServletResponse();
         var servlet = new FrontendServlet(FrontendServletTest.class);
 
-        servlet.doGet(request, response);
+        servlet.service(request, response);
         assertEquals(SC_OK, response.getStatus());
         assertEquals("text/html", response.getContentType());
         assertThat(response.getHeader("Cache-Control")).contains("private, no-store, no-cache, must-revalidate");

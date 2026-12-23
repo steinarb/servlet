@@ -17,8 +17,8 @@ package no.priv.bang.servlet.jersey;
 
 import java.util.HashMap;
 import java.util.Map;
-import javax.servlet.Servlet;
-import javax.servlet.ServletException;
+import jakarta.servlet.Servlet;
+import jakarta.servlet.ServletException;
 
 import org.apache.shiro.web.jaxrs.ShiroFeature;
 import org.glassfish.hk2.utilities.binding.AbstractBinder;
