@@ -30,22 +30,11 @@ under the License.
         <karaf-feature-name>jersey-servlet</karaf-feature-name>
     </properties>
 
-    <dependencyManagement>
-        <dependencies>
-            <dependency>
-                <groupId>org.apache.shiro</groupId>
-                <artifactId>shiro-bom</artifactId>
-                <version>${shiro.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
-
     <dependencies>
         <dependency>
             <groupId>org.apache.shiro</groupId>
             <artifactId>shiro-jaxrs</artifactId>
+            <version>${shiro.version}</version>
         </dependency>
         <dependency>
             <groupId>jakarta.servlet</groupId>
