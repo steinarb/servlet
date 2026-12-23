@@ -38,7 +38,7 @@ import static jakarta.servlet.http.HttpServletResponse.*;
 
 /**
  * This is a servlet that's intended to be a base class for a DS component
- * exposing a {@link Servlet} service that plugs into the OSGi web whiteboard.
+ * exposing a {@link jakarta.servlet.Servlet} service that plugs into the OSGi web whiteboard.
  *
  * The servlet will scan the classpath for resources matching the request
  * pathinfo (minus any webcontext added to the servlet path) and serve
