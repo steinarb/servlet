@@ -19,9 +19,11 @@ import java.util.HashMap;
 import java.util.Map;
 import jakarta.servlet.Servlet;
 import jakarta.servlet.ServletException;
+import jakarta.ws.rs.ext.RuntimeDelegate;
 
 import org.apache.shiro.web.jaxrs.ShiroFeature;
 import org.glassfish.hk2.utilities.binding.AbstractBinder;
+import org.glassfish.jersey.internal.RuntimeDelegateImpl;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.server.ServerProperties;
 import org.glassfish.jersey.servlet.ServletContainer;
@@ -44,6 +46,9 @@ import org.slf4j.LoggerFactory;
  */
 public class JerseyServlet extends ServletContainer {
     private static final long serialVersionUID = -1314568939940495758L;
+    static {
+        RuntimeDelegate.setInstance(new RuntimeDelegateImpl());
+    }
     private final Logger logger = LoggerFactory.getLogger(getClass());
     private final String defaultResourcePackage = getClass().getPackage().getName() + ".resources";
     private final Map<Class<?>, Object> injectedServices = new HashMap<>();
