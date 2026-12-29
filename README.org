@@ -27,6 +27,7 @@ Servlet and filter classes that are intended to be inherited to cut down on boil
 
 | Date                   | Version | Comment                                                                                   |
 |------------------------+---------+-------------------------------------------------------------------------------------------|
+| <2026-12-29 Tue 09:29> |   5.0.0 | Move from javax.servlet to jakarta.servle and use jersey 4.0.3                            |
 | <2026-11-22 Sun 23:25> |   4.0.0 | Replace OSGi LogService with slf4j breaking API, jersey 2.48, jackson 2.23.0              |
 | <2026-06-17 Wed 22:15> |   3.0.6 | Use shiro-jaxrs 2.2.1                                                                     |
 | <2026-05-20 Wed 19:44> |   3.0.5 | Use shiro-jaxrs 2.2.0                                                                     |
@@ -88,7 +89,7 @@ To use the servlet in an application built with maven, add the maven dependency:
   <dependency>
    <groupId>no.priv.bang.servlet</groupId>
    <artifactId>servlet.frontend</artifactId>
-   <version>4.0.0</version>
+   <version>5.0.0</version>
   </dependency>
 #+end_src
 
@@ -101,7 +102,7 @@ To use the servlet in a webapp running in the apache karaf web whiteboard apache
          <dependency>
           <groupId>no.priv.bang.servlet</groupId>
           <artifactId>servlet-bom</artifactId>
-          <version>4.0.0</version>
+          <version>5.0.0</version>
           <type>pom</type>
           <scope>import</scope>
          </dependency>
@@ -183,7 +184,7 @@ To use the servlet in an application built with maven, add the maven dependency:
   <dependency>
    <groupId>no.priv.bang.servlet</groupId>
    <artifactId>servlet.jersey</artifactId>
-   <version>4.0.0</version>
+   <version>5.0.0</version>
   </dependency>
 #+end_src
 
