@@ -1,5 +1,6 @@
+package no.priv.bang.servlet.tests;
 /*
- * Copyright 2021-2024 Steinar Bang
+ * Copyright 2021-2026 Steinar Bang
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,10 +14,9 @@
  * See the License for the specific language governing permissions and limitations
  * under the License.
  */
-package no.priv.bang.servlet.tests;
 
 import static org.ops4j.pax.exam.CoreOptions.maven;
-import static org.ops4j.pax.exam.karaf.options.KarafDistributionOption.features;
+import static org.ops4j.pax.exam.karaf.options.KarafDistributionOption.*;
 
 import java.util.stream.Stream;
 
@@ -50,7 +50,13 @@ public class ServletIntegrationTest extends KarafTestSupport {
             .classifier("features");
         var options = new Option[] {
             features(jerseyServletFeatureRepo),
-            features(frontendServletFeatureRepo)
+            features(frontendServletFeatureRepo),
+            editConfigurationFileExtend(
+                "etc/org.ops4j.pax.url.mvn.cfg",
+                "org.ops4j.pax.url.mvn.repositories",
+                ",https://maven.bang.priv.no/repository/@id=bang-priv-no"
+            )
+
         };
 
         return Stream.of(super.config(), options).flatMap(Stream::of).toArray(Option[]::new);
